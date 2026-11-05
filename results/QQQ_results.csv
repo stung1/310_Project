@@ -1,0 +1,4 @@
+predictor,accuracy,margin_of_error
+majority,0.5476,0.0275
+tomorrow = today,0.5079,0.0276
+logistic regression,0.5294,0.0276
