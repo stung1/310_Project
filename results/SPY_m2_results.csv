@@ -1,0 +1,6 @@
+model,accuracy,margin_of_error,vs_always_UP,p_vs_always_UP
+always UP (majority),0.5421,0.0275,0.0,1.0
+logistic regression,0.4976,0.0276,-0.0444,0.003
+random forest,0.527,0.0276,-0.0151,0.186
+gradient boosting,0.5214,0.0276,-0.0206,0.131
+LSTM,0.5302,0.0276,-0.0119,0.133
