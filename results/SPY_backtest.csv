@@ -1,0 +1,7 @@
+strategy,final_value_of_$1,worst_drop_from_peak
+buy and hold,1.776,-0.245
+always UP (majority),1.776,-0.245
+logistic regression,0.847,-0.295
+random forest,1.263,-0.196
+gradient boosting,1.132,-0.22
+LSTM,1.684,-0.228

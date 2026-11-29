@@ -20,7 +20,8 @@
 #   <ticker>_m2_results.csv      accuracy, margin of error, and a test of "is it really different from always UP?"
 #   <ticker>_m2_accuracy.png     bar chart of accuracy for every model
 #   <ticker>_m2_confusion.png    right and wrong guesses for random forest, gradient boosting and LSTM
-#   (the forecast example, one day's probability of UP from each model, is printed in the terminal)
+#   <ticker>_m2_predictions.csv  every test day: what happened + each model's probability of UP
+#   (backtest.py uses the predictions file to do the pretend trading)
 #
 # IMPORTANT:
 #   settings (like tree depth) are picked using ONLY the training window, never the test days.
@@ -215,10 +216,11 @@ print(f"\nThe market went UP on {actual.mean():.1%} of the test days, so 'always
 print("vs_always_UP = accuracy minus always-UP accuracy. p_vs_always_UP below 0.05 means the difference is")
 print("unlikely to be luck. Above 0.05, we cannot say the model is really better (or worse).\n")
 
-# ---- 6. Forecast example (the probability is the 'forecast'). Printed only, not saved to a file ----
+# ---- 6. Forecast example (the probability is the 'forecast') and print one ex. ----
 out = pd.DataFrame({"date": test_dates, "actual": actual})
 for name in names:
     out[f"P_up_{name}"] = np.round(probs[name], 4)
+out.to_csv(f"results/{ticker}_m2_predictions.csv", index=False)
 last = out.iloc[-1]
 print(f"Forecast example, last test day {last['date'].date()} (actual: {'UP' if last['actual'] == 1 else 'DOWN'}):")
 for name in names[1:]:
@@ -261,4 +263,4 @@ fig.tight_layout()
 fig.savefig(f"results/{ticker}_m2_confusion.png", dpi=150)
 plt.close(fig)
 
-print(f"\nSaved 3 files to results/ : {ticker}_m2_results.csv, {ticker}_m2_accuracy.png, {ticker}_m2_confusion.png")
+print(f"\nSaved 4 files to results/ : {ticker}_m2_results.csv, {ticker}_m2_predictions.csv, {ticker}_m2_accuracy.png, {ticker}_m2_confusion.png")
